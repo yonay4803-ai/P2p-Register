@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AD P2P Register</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:#0d1520;color:#eef3f8;font:16px system-ui,sans-serif}
+form{max-width:420px;margin:auto}
+h1{font-size:28px;margin:0 0 4px}
+p{color:#93a4b8;margin:0 0 16px}
+label{display:block;margin:16px 0 6px}
+input,select,button{width:100%;padding:14px;border-radius:10px;font:inherit}
+input,select{background:#172334;color:inherit;border:1px solid #2b3d55}
+button{margin-top:24px;border:0;background:#f0b90b;color:#14100a;font-weight:700}
+#msg{color:#ff8a80;margin-top:12px}
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Create your account</h1>
+  <p>We will never ask for your exchange password or API key.</p>
+  <label for="name">Full name</label>
+  <input id="name" required maxlength="60">
+  <label for="phone">Phone number</label>
+  <input id="phone" type="tel" required pattern="\+?[0-9]{9,15}" placeholder="+251900000000">
+  <label for="exchange">Exchange</label>
+  <select id="exchange"><option>Binance</option><option>Bybit</option></select>
+  <label for="uid">Exchange UID</label>
+  <input id="uid" inputmode="numeric" required pattern="[0-9]{5,15}">
+  <button>Register</button>
+  <div id="msg" role="alert"></div>
+</form>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const data = {name: val('name'), phone: val('phone'), exchange: val('exchange'), uid: val('uid')};
+  if (!tg || !tg.initData && tg.platform === 'unknown') {
+    document.getElementById('msg').textContent = 'Open this form from the bot in Telegram.';
+    return;
+  }
+  tg.sendData(JSON.stringify(data));
+});
+</script>
+</body>
+</html>
